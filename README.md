@@ -49,10 +49,11 @@ Coda 本体已经把手势、歌词与封面流做得很完整。这个仓库做
 | **灵动岛实时活动** | 1.19+ | `CodaLiveActivity.dylib` | `Frameworks/` | 锁屏、灵动岛与 CarPlay 仪表盘显示歌曲、封面、逐句歌词与实时频谱 |
 | **CodaTweak** | 2.2 | `CodaTweak.dylib` | `Frameworks/` | 多平台账号与播放增强、底栏圆形封面、播放器小组件、诊断页、更新检查 |
 | **歌词增强** | 1.92+ | `CodaLyrics.dylib` | App 根目录 | 七源歌词、AMLL 逐字、翻译与罗马音 |
+| **搜索增强** | 1.0 | `CodaSearch.dylib` | `Frameworks/` | 剪贴板歌曲链接识别，弹卡片显示歌名，一键复制或浏览器打开 |
 | **灵动岛扩展** | — | `CodaLiveActivity.appex.zip` | `PlugIns/` | 锁屏 / 灵动岛卡片与 CarPlay 小尺寸活动界面本体 |
 | **CodaTweak 小组件** | 2.2 | `CodaWidget-v2.2.appex.zip` | `PlugIns/` | 播放器小组件（小号 / 中号），与 `CodaTweak.dylib` 配套 |
 
-主程序会写入 6 条 `LC_LOAD_DYLIB`，缺一个对应的功能就不加载；重签时请保留 `PlugIns/` 里的扩展，别把 `appex` 丢了。
+主程序会写入 7 条 `LC_LOAD_DYLIB`，缺一个对应的功能就不加载；重签时请保留 `PlugIns/` 里的扩展，别把 `appex` 丢了。
 
 ## 两个安装包，按需选择。
 

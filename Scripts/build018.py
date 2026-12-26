@@ -29,7 +29,7 @@ if not os.path.isdir(APP):
 PAPP = os.path.join(PLUG, "Payload", "CodaIOS.app")
 
 FRAMEWORKS = ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib",
-              "CodaLiveActivity.dylib", "CodaTweak.dylib"]
+              "CodaLiveActivity.dylib", "CodaTweak.dylib", "CodaSearch.dylib"]
 
 fw = os.path.join(APP, "Frameworks")
 os.makedirs(fw, exist_ok=True)

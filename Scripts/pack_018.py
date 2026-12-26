@@ -7,7 +7,7 @@ with zipfile.ZipFile(BASE_IPA) as z: z.extractall(WORK)
 APP = os.path.join(WORK, "Payload", "Coda.app")
 if not os.path.isdir(APP): raise SystemExit("0.1.8 基础包里没有 Payload/Coda.app")
 fw = os.path.join(APP, "Frameworks"); os.makedirs(fw, exist_ok=True)
-for name in ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib", "CodaLiveActivity.dylib", "CodaTweak.dylib"]:
+for name in ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib", "CodaLiveActivity.dylib", "CodaTweak.dylib", "CodaSearch.dylib"]:
     src = os.path.join(PLUGINS, name)
     if not os.path.exists(src): raise SystemExit("缺少插件 " + src)
     shutil.copyfile(src, os.path.join(fw, name))

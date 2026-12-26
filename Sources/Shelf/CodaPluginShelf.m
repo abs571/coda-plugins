@@ -1864,6 +1864,18 @@ static NSString *CodaShelfSelfVersion(void) {
         [list addObject:meta];
     }
 
+    // 搜索增强：剪贴板歌曲链接识别（CodaSearch.dylib）。
+    if (CodaShelfDylibInstalled(@"CodaSearch.dylib")) {
+        CodaShelfPluginMeta *meta = [CodaShelfPluginMeta new];
+        meta.key = @"搜索增强";
+        meta.name = @"搜索增强";
+        meta.version = CodaShelfVersionOrUnknown(CodaShelfVersionAfterToken(CodaShelfBinaryData(@"CodaSearch.dylib"), @"CodaVer|Search|"));
+        meta.repo = @"lanrenwanji/coda-plugins";
+        meta.enableKey = @"SearchClipboardEnabled";
+        meta.summary = @"回 Coda 时识别剪贴板里的歌曲链接（网易云/QQ/酷狗/酷我/汽水），弹卡片显示歌名，一键复制或浏览器打开";
+        [list addObject:meta];
+    }
+
     // 动态封面：收录进来（可发现 + 可检测），没装也列一行，点一下去作者仓库。
     // 它没有设置页，所以只挂仓库地址，不挂 pluginKey。
     {
@@ -1899,6 +1911,13 @@ static NSString *CodaShelfSelfVersion(void) {
         controller.pluginName = @"灵动岛实时活动";
         controller.prefKey = @"LiveActivityEnabled";
         controller.explain = @"锁屏与灵动岛显示当前播放，点击回到 Coda。";
+        return controller;
+    }
+    if ([key containsString:@"搜索增强"]) {
+        CodaShelfBuiltinVC *controller = [CodaShelfBuiltinVC new];
+        controller.pluginName = @"搜索增强";
+        controller.prefKey = @"SearchClipboardEnabled";
+        controller.explain = @"回 Coda 时识别剪贴板里的歌曲链接（网易云/QQ/酷狗/酷我/汽水），弹卡片显示歌名，一键复制或浏览器打开。关掉后不再检测。";
         return controller;
     }
 

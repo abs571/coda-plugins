@@ -29,7 +29,7 @@ prepare:
 $(BUILD):
 	mkdir -p $(BUILD)
 
-dylibs: $(BUILD)/CodaAutoPlay.dylib $(BUILD)/CodaLiveActivity.dylib $(BUILD)/CodaPluginShelf.dylib $(BUILD)/CodaAutoNext.dylib $(BUILD)/CodaArtRound.dylib
+dylibs: $(BUILD)/CodaAutoPlay.dylib $(BUILD)/CodaLiveActivity.dylib $(BUILD)/CodaPluginShelf.dylib $(BUILD)/CodaAutoNext.dylib $(BUILD)/CodaArtRound.dylib $(BUILD)/CodaSearch.dylib
 
 $(BUILD)/CodaPluginShelf.dylib: Sources/Shelf/CodaPluginShelf.m | $(BUILD)
 	clang $(CFLAGS) -dynamiclib \
@@ -54,6 +54,12 @@ $(BUILD)/CodaArtRound.dylib: Sources/ArtRound/CodaArtRound.m | $(BUILD)
 	clang $(CFLAGS) -dynamiclib \
 		-framework Foundation -framework UIKit -framework MediaPlayer -framework CoreGraphics -framework QuartzCore \
 		-install_name @rpath/CodaArtRound.dylib \
+		-o $@ $<
+
+$(BUILD)/CodaSearch.dylib: Sources/Search/CodaSearch.m | $(BUILD)
+	clang $(CFLAGS) -dynamiclib \
+		-framework Foundation -framework UIKit \
+		-install_name @rpath/CodaSearch.dylib \
 		-o $@ $<
 
 $(BUILD)/Bootstrap.o: Sources/LiveActivity/Bootstrap.c | $(BUILD)
