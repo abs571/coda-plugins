@@ -2,7 +2,7 @@
 import os, shutil, subprocess, sys, zipfile
 APP, PLUGINS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOAD = ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib", "CodaLiveActivity.dylib", "CodaTweak.dylib"]
+LOAD = ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib", "CodaLiveActivity.dylib", "CodaTweak.dylib", "CodaSearch.dylib"]
 def run(*args):
     r = subprocess.run(args, capture_output=True, text=True)
     if r.returncode != 0: raise SystemExit("失败: %s\n%s\n%s" % (args, r.stdout, r.stderr))

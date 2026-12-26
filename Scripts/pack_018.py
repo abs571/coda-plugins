@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os, plistlib, shutil, sys, zipfile
 BASE_IPA, PLUGINS, OUT, WORK = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from add_load_command import add_load_command  # noqa: E402
 if os.path.isdir(WORK): shutil.rmtree(WORK)
 os.makedirs(WORK)
 with zipfile.ZipFile(BASE_IPA) as z: z.extractall(WORK)
@@ -45,6 +47,13 @@ if os.path.isdir(sig): shutil.rmtree(sig)
 for dirpath, dirs, files in os.walk(APP):
     for fn in files:
         if fn.endswith(".dylib") or fn in ("CodaIOS", "CodaPluginsLiveActivity"): os.chmod(os.path.join(dirpath, fn), 0o755)
+# 补 LC_LOAD_DYLIB：底包（v49）里只有旧插件的加载命令，新加的 dylib 光拷进
+# Frameworks 不会被加载，必须补一条；已存在就跳过，不会重复加。
+exe = os.path.join(APP, "CodaIOS")
+for name in ["CodaPluginShelf.dylib", "CodaAutoPlay.dylib", "CodaArtRound.dylib",
+             "CodaLiveActivity.dylib", "CodaTweak.dylib", "CodaSearch.dylib"]:
+    add_load_command(exe, "@executable_path/Frameworks/" + name)
+add_load_command(exe, "@executable_path/CodaLyrics.dylib")
 os.makedirs(OUT, exist_ok=True)
 out_ipa = os.path.join(OUT, "Coda-0.1.8-beta1-Plugins-v84.ipa")
 if os.path.exists(out_ipa): os.remove(out_ipa)
